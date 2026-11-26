@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard test file writes",
+      "trigger": "PreToolUse",
+      "description": "Blocks write, edit, append, delete, rename and move tool calls that target test files (tests/ or test/ folders, test_*.py, *_test.py).",
+      "matcher": "fs_write|str_replace|fs_append|delete_file|semantic_rename|smart_relocate",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -Command \"$in = [Console]::In.ReadToEnd(); if ($in -match '(?i)\\btests?[\\\\/]|\\btest_\\w*\\.py\\b|\\w+_test\\.py\\b') { [Console]::Error.WriteLine('Blocked: test files are protected. Ask the user before changing tests.'); exit 2 }; exit 0\"",
+        "timeout": 15
+      }
+    }
+  ]
+}

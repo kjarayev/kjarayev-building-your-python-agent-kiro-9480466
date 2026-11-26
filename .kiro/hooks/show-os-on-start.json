@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Show OS at session start",
+      "trigger": "SessionStart",
+      "description": "Runs uname -sr at session start, falling back to Windows version info when uname is not available.",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -Command \"if (Get-Command uname -ErrorAction SilentlyContinue) { uname -sr } else { 'uname not found; Windows ' + [System.Environment]::OSVersion.Version }\"",
+        "timeout": 15
+      }
+    }
+  ]
+}

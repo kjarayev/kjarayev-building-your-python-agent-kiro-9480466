@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block writes to docs/adr",
+      "trigger": "PreToolUse",
+      "description": "Blocks file write, edit, append and delete tool calls that target files under docs/adr/.",
+      "matcher": "fs_write|str_replace|fs_append|delete_file|semantic_rename|smart_relocate",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -Command \"$in = [Console]::In.ReadToEnd(); if ($in -match 'docs[\\\\/]+adr') { [Console]::Error.WriteLine('Blocked: docs/adr/ is protected. ADR files must not be modified.'); exit 2 }; exit 0\"",
+        "timeout": 15
+      }
+    }
+  ]
+}
