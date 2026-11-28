@@ -6,11 +6,14 @@ model: "[PLACEHOLDER]"
 resources: [PLACEHOLDER]   # preload the convention skills, e.g. ["skill://.kiro/skills/app-conventions/SKILL.md", "skill://.kiro/skills/test-conventions/SKILL.md"]
 ---
 
+# Style reviewer
+
 <!--
 TODO: style-reviewer sub-agent (application + test conventions).
-Preload the app-conventions and test-conventions skills via the resources field above. The
-reviewer gets a PR diff, checks it against the preloaded conventions, and reports style
-findings. For each file, list findings as [LOW] or [MEDIUM] — description — the rule broken.
+Preload the app-conventions and test-conventions skills via the resources
+field above. The reviewer gets a PR diff, checks it against the preloaded
+conventions, and reports style findings. For each file, list findings as
+[LOW] or [MEDIUM] — description — the rule broken.
 Cover the clean-file case.
 -->
 

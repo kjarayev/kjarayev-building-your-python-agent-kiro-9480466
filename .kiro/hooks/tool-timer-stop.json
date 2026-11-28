@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tool-timer-stop",
+      "trigger": "PostToolUse",
+      "description": "Matches the start timestamp for the finished tool call and appends its duration to tool-durations.jsonl.",
+      "action": {
+        "type": "command",
+        "command": "end=$(date +%s%3N); in=$(cat); d=\"${TMPDIR:-/tmp}/kiro-tool-timers\"; k=$(printf '%s' \"$in\" | jq -cS '[.session_id,.tool_name,.tool_input]' | sha1sum | cut -c1-40); f=\"$d/$k\"; if [ -s \"$f\" ]; then start=$(head -n 1 \"$f\"); sed -i 1d \"$f\"; [ -s \"$f\" ] || rm -f \"$f\"; dur=$((end - start)); else start=null; dur=null; fi; printf '%s' \"$in\" | jq -c --argjson s \"$start\" --argjson e \"$end\" --argjson d \"$dur\" '{session_id, tool_name, start_ms: $s, end_ms: $e, duration_ms: $d}' >> tool-durations.jsonl; exit 0",
+        "timeout": 10
+      },
+      "enabled": true
+    }
+  ]
+}

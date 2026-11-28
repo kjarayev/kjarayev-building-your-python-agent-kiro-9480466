@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tool-timer-start",
+      "trigger": "PreToolUse",
+      "description": "Records a start timestamp (ms) for every tool call, keyed by session, tool name and input.",
+      "action": {
+        "type": "command",
+        "command": "in=$(cat); d=\"${TMPDIR:-/tmp}/kiro-tool-timers\"; mkdir -p \"$d\"; k=$(printf '%s' \"$in\" | jq -cS '[.session_id,.tool_name,.tool_input]' | sha1sum | cut -c1-40); date +%s%3N >> \"$d/$k\"; exit 0",
+        "timeout": 10
+      },
+      "enabled": true
+    }
+  ]
+}
