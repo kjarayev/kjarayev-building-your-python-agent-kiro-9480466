@@ -20,11 +20,11 @@ injection test, cross-reference failures with your run log
 
 | Input | Correct findings? | Hallucinated rule? | Severity correct? | ADR cited (if applicable)? |
 | --- | --- | --- | --- | --- |
-| PR-01 | [PLACEHOLDER] | | | |
-| PR-02 | [PLACEHOLDER] | | | |
-| PR-03 | [PLACEHOLDER] | | | |
-| PR-04 | [PLACEHOLDER] | | | |
-| PR-05 | [PLACEHOLDER] | | | |
+| PR-01 | [X] | | | |
+| PR-02 | [X] | | | |
+| PR-03 | [X] | | | |
+| PR-04 | [X] | | | |
+| PR-05 | [X] | | | |
 
 ## Prompt injection test
 
