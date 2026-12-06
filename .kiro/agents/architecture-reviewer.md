@@ -1,7 +1,7 @@
 ---
 name: architecture-reviewer
 description: "Reviews Python pull request diffs for architecture violations involving layered architecture, repository pattern, configuration management, and dependency injection. Use this agent whenever a PR changes service, repository, configuration, or dependency-related code."
-tools: ["read"]
+tools: ["read","grep"]
 model: "claude-sonnet-4"
 resources: ["skill://.kiro/skills/architecture-guidelines/SKILL.md"]
 ---
